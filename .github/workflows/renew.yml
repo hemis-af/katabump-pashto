@@ -2,9 +2,9 @@ name: Katabump Auto Renew
 
 on:
   schedule:
-    # 每天 UTC 0点 (北京时间 8点) 运行
+    # هره ورځ په 00:00 UTC اجرا کېږي
     - cron: '0 0 * * *'
-  workflow_dispatch: # 允许手动触发
+  workflow_dispatch: # د لاس په وسیله اجرا هم اجازه لري
 
 jobs:
   renew:
@@ -30,13 +30,13 @@ jobs:
       
     - name: Run Renew Script
       env:
-        # 将 USERS_JSON 配置在 GitHub Repository Secrets 中
-        # 格式: [{"username": "xxx", "password": "xxx"}, ...]
+        # USERS_JSON د GitHub Repository Secrets کې تنظیم کړئ
+        # بڼه: [{"username": "xxx", "password": "xxx"}, ...]
         USERS_JSON: ${{ secrets.USERS_JSON }}
         HTTP_PROXY: ${{ secrets.HTTP_PROXY }}
         TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
         TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-      # 使用 xvfb-run 模拟有头环境运行
+      # د xvfb-run له لارې د براوزر چاپېریال برابروو
       run: xvfb-run --auto-servernum --server-args="-screen 0 1280x720x24" node action_renew.js
 
     - name: Upload Screenshots
@@ -47,11 +47,11 @@ jobs:
         path: screenshots/
 
 
-    - name: 保活提交（不修改 workflow）
+    - name: د فعال ساتلو commit (workflow نه بدلوي)
       env:
         GITHUB_TOKEN: ${{ secrets.REPO_TOKEN }}
       run: |
-          # 创建/更新一个保活记录文件
+          # د فعال ساتلو د ثبت فایل جوړول یا تازه کول
           cat > .keepalive << EOF
           last_run: $(date -u +%Y-%m-%d_%H:%M:%S)_UTC
           next_cron: $(grep -oP "(?<=- cron: ')[^']+" .github/workflows/renew.yml)
@@ -60,7 +60,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add .keepalive
-          git commit -m "🚀 auto: 保活 $(date -u +%Y-%m-%d)" || echo "无变更"
+          git commit -m "🚀 auto: فعال ساتل $(date -u +%Y-%m-%d)" || echo "بدلون نشته"
           
           git remote set-url origin https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git
           git push

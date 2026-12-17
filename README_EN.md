@@ -1,6 +1,6 @@
 # Katabump Server Auto-Renewal Tool
 
-[English Version](README_EN.md) | [中文说明](README.md)
+[English Version](README_EN.md) | [پښتو لارښود](README.md)
 
 This project is an automation script for renewing Katabump servers. It utilizes Playwright and CDP (Chrome DevTools Protocol) to simulate user interactions, effectively specifically targeting the Cloudflare Turnstile CAPTCHA to ensure continuous server service.
 
@@ -122,3 +122,8 @@ The script will auto-launch Chrome (if needed), process each account, and save a
 *   `action_renew.js`: Dedicated script for GitHub Actions environment (Linux/Headless adapted).
 *   `.github/workflows/renew.yml`: Configuration file for GitHub Actions scheduled tasks.
 *   `login.json`: (Manually created) Stores account info for local runs.
+
+
+## Fork attribution
+
+Pashto translation and maintenance: **Shamsullah Sobman**. This fork is based on `DsTansice/katabump`.
